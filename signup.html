@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Get Started - Anchorpoint Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      background-color: var(--bg);
+      background-image: url('assets/login_bg.webp');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+    }
+    .auth-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Abstract background glow */
+    .auth-container::before {
+      content: '';
+      position: absolute;
+      top: -20%; left: -10%;
+      width: 50%; height: 50%;
+      background: radial-gradient(circle, rgba(123,47,247,0.15) 0%, transparent 60%);
+      z-index: 0;
+    }
+    .auth-container::after {
+      content: '';
+      position: absolute;
+      bottom: -20%; right: -10%;
+      width: 50%; height: 50%;
+      background: radial-gradient(circle, rgba(247,37,133,0.15) 0%, transparent 60%);
+      z-index: 0;
+    }
+    .auth-card {
+      background: rgba(20,20,25,0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 3.5rem;
+      width: 100%;
+      max-width: 500px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+    }
+    .auth-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .auth-header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .auth-header p {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.95rem;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-row {
+      display: flex;
+      gap: 1rem;
+    }
+    .form-row .form-group {
+      flex: 1;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 0.5rem;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.25s;
+      box-sizing: border-box;
+    }
+    .form-group select option {
+      background: var(--bg);
+      color: #fff;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--emerald);
+      background: rgba(255,255,255,0.05);
+    }
+    .btn-auth {
+      width: 100%;
+      padding: 1.1rem 1.5rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f72585 0%, #7b2ff7 60%, #38bdf8 100%);
+      color: #fff;
+      border: none;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.28s ease;
+      margin-bottom: 1.5rem;
+      margin-top: 1rem;
+      box-shadow: 0 8px 28px rgba(247, 37, 133, 0.35), 0 2px 8px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-auth::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent);
+      pointer-events: none;
+    }
+    .btn-auth:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(247, 37, 133, 0.5), 0 4px 16px rgba(123,47,247,0.4);
+      filter: brightness(1.08);
+    }
+    .btn-auth:active { transform: translateY(-1px); }
+    .auth-footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 2rem;
+    }
+    .auth-footer a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.25s;
+    }
+    .auth-footer a:hover { color: var(--emerald); }
+  </style>
+
+  <style>
+    @media (max-width: 1100px) {
+      .logo-link { margin: 0 auto !important; }
+      .brand-logo-img { mask-position: center !important; -webkit-mask-position: center !important; }
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="auth-container">
+    <div class="auth-card">
+      <div style="display: flex; justify-content: center; align-items: center; margin-bottom: 2rem;">
+        <a href="index.html" class="logo-link"><div role="img" aria-label="Stackly Logo" class="brand-logo-img" style="height:42px !important;width:210px !important;display:block !important;margin:0 auto;"></div></a>
+      </div>
+      <div class="auth-header">
+        <h1>Create your account</h1>
+        <p>Deploy enterprise infrastructure in minutes.</p>
+      </div>
+      <form action="javascript:void(0);" onsubmit="alert('Account created successfully!'); window.location.href='dashboard.html'; return false;">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John" required pattern="[A-Za-z\s]+" title="Only letters are allowed">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Doe" required pattern="[A-Za-z\s]+" title="Only letters are allowed">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Work Email</label>
+          <input type="email" placeholder="john@gmail.com" required pattern=".+@gmail\.com" title="Please enter a valid @gmail.com address">
+        </div>
+        <div class="form-group">
+          <label>Company Size</label>
+          <select required>
+            <option value="" disabled selected>Select company size</option>
+            <option value="1-50">1 - 50 employees</option>
+            <option value="51-250">51 - 250 employees</option>
+            <option value="251-1000">251 - 1000 employees</option>
+            <option value="1000+">1000+ employees</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div style="position: relative;">
+            <input id="password" type="password" minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}" title="Password must be at least 8 characters long, include an uppercase letter, a lowercase letter, a number, and a special character (@$!%*?&)" placeholder="Create a strong password" required style="padding-right: 2.5rem;" oninput="checkPasswords()">
+            <button type="button" onclick="togglePassword('password', this)" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: rgba(255,255,255,0.5); padding: 0; display: flex; align-items: center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <div style="position: relative;">
+            <input id="confirm-password" type="password" minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}" title="Password must be at least 8 characters long, include an uppercase letter, a lowercase letter, a number, and a special character (@$!%*?&)" placeholder="Confirm your password" required style="padding-right: 2.5rem;" oninput="checkPasswords()">
+            <button type="button" onclick="togglePassword('confirm-password', this)" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: rgba(255,255,255,0.5); padding: 0; display: flex; align-items: center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+          <div id="password-match-error" style="color: #ff4d4d; font-size: 0.8rem; margin-top: 0.5rem; display: none;">Passwords do not match</div>
+        </div>
+        <button class="btn-auth">Get Started</button>
+      </form>
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Log in</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    function checkPasswords() {
+      const p1 = document.getElementById('password');
+      const p2 = document.getElementById('confirm-password');
+      const err = document.getElementById('password-match-error');
+      
+      if (p2.value.length > 0 && p1.value !== p2.value) {
+        err.style.display = 'block';
+        p2.style.borderColor = '#ff4d4d';
+      } else {
+        err.style.display = 'none';
+        if (p2.value.length > 0) {
+          p2.style.borderColor = 'var(--emerald, #10b981)';
+        } else {
+          p2.style.borderColor = '';
+        }
+      }
+    }
+
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === "password") {
+        input.type = "text";
+        btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
+      } else {
+        input.type = "password";
+        btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+      }
+    }
+  </script>
+  <script src="validation.js"></script>
+</body>
+</html>
